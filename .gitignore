@@ -1,0 +1,10 @@
+# Thư mục chứa file patch thực tế (không push lên GitHub)
+/patches/
+
+# Thư mục upload ảnh người dùng
+/public/images/covers/*.jpg
+/public/images/covers/*.png
+/public/images/screenshots/
+
+# Cấu hình môi trường (nếu có)
+.env

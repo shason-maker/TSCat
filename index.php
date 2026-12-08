@@ -1,15 +1,29 @@
 <?php
-// Session PHẢI đặt trước khi output HTML
-session_start();
+/* ============================================================
+ * Router: index.php?controller=<tên>&action=<hàm>
+ * Ví dụ:  index.php?controller=catalog&action=index
+ * ============================================================ */
 
-require_once 'config/db.php';
-require_once 'config/const.php';
+// Bảng định tuyến: key trên URL => [file controller, tên class]
+$routes = [
+    'catalog' => ['controller/Catalog.php', 'Catalog'],
+    // 'home'  => ['controller/home.php', 'Home'],   // thêm controller mới ở đây
+];
 
-// Khởi tạo kết nối
-$connect = new connect();
+$controller = $_GET['controller'] ?? 'catalog';
+$action     = $_GET['action'] ?? 'index';
 
-// Routing: ?controller=game&action=detail&id=1
-$controller = isset($_GET['controller']) ? $_GET['controller'] : 'home';
-$action     = isset($_GET['action'])     ? $_GET['action']     : 'index';
+if (!isset($routes[$controller])) {
+    http_response_code(404);
+    die('Không tìm thấy trang.');
+}
 
-require_once "view/layout.php";
+[$file, $class] = $routes[$controller];
+require_once __DIR__ . '/' . $file;
+
+$obj = new $class();
+if (!method_exists($obj, $action) || !is_callable([$obj, $action])) {
+    http_response_code(404);
+    die('Không tìm thấy chức năng.');
+}
+$obj->$action();

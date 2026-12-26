@@ -66,10 +66,10 @@ class AuthController {
     /** Đăng xuất tài khoản hiện tại. */
     public function logout() {
         unset($_SESSION['user']);
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            session_destroy();
+        if (function_exists('setFlash')) {
+            setFlash('info', 'Bạn đã đăng xuất khỏi hệ thống.');
         }
-        $this->redirect('index.php');
+        $this->redirect('trang-chu');
     }
 
     /** Đăng ký tài khoản thành viên mới (role mặc định: member). */
@@ -205,6 +205,9 @@ class AuthController {
 
     /** Điều hướng an toàn kể cả khi layout.php đã in HTML trước route.php. */
     private function redirect($url) {
+        if (defined('BASE_URL') && strpos($url, 'http') !== 0 && strpos($url, '/') !== 0) {
+            $url = BASE_URL . ltrim($url, '/');
+        }
         if (!headers_sent()) {
             header("Location: $url");
         } else {

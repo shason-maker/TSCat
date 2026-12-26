@@ -1,8 +1,8 @@
 Options -Indexes
 RewriteEngine On
-RewriteBase /RPGTranslation/
+RewriteBase /RPGTranslation_Copy/
 
-# Trang chủ gốc /RPGTranslation/
+# Trang chủ gốc /RPGTranslation_Copy/
 RewriteRule ^$ index.php?controller=home&action=index [QSA,L]
 
 # Bỏ qua rewrite nếu là file hoặc thư mục thực tế (css, js, images, patches...)

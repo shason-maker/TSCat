@@ -1,12 +1,12 @@
 <?php
 // Tên web & URL gốc (tự nhận diện host và thư mục để dễ chia sẻ cho nhóm)
-define('SITE_NAME', 'RPGViệt - Kho Dịch Game RPG Maker');
+define('SITE_NAME', 'RPGViệt - Kho Dịch Game RPG Maker (Copy)');
 if (!empty($_SERVER['HTTP_HOST'])) {
     $scheme    = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
     define('BASE_URL', $scheme . '://' . $_SERVER['HTTP_HOST'] . ($scriptDir !== '' ? $scriptDir . '/' : '/'));
 } else {
-    define('BASE_URL', 'http://localhost/RPGTranslation/');
+    define('BASE_URL', 'http://localhost/RPGTranslation_Copy/');
 }
 
 // Phân trang

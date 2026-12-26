@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f"/>
+      <stop offset="100%" stop-color="#1d3557"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="400" cy="60" r="90" fill="#f4d35e" opacity="0.14"/>
+  <circle cx="80" cy="270" r="110" fill="#f4d35e" opacity="0.1"/>
+  <rect x="24" y="24" width="432" height="272" rx="14" fill="none" stroke="#f4d35e" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="240" y="148" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="bold">To the Moon</text>
+  <rect x="150" y="172" width="180" height="4" rx="2" fill="#f4d35e"/>
+  <text x="240" y="205" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="16">RPG Maker XP</text>
+  <text x="240" y="268" text-anchor="middle" fill="#f4d35e" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">RPGVIỆT - VIỆT HÓA</text>
+</svg>

@@ -14,10 +14,36 @@ body {
     background-color: #f8f9fa;
 }
 
-/* Hero Banner */
+/* Hero Banner & Slideshow nền */
 .hero-banner {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+    overflow: hidden;
+    background: #141824;
     border-bottom: 3px solid var(--primary-red);
+}
+.hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1s ease-in-out, transform 6s ease-out;
+}
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(15, 20, 35, 0.72) 0%, rgba(15, 30, 60, 0.58) 100%);
 }
 
 /* Card bản dịch */
@@ -25,6 +51,7 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border-radius: 10px;
     overflow: hidden;
+    cursor: pointer;
 }
 .translation-card:hover {
     transform: translateY(-4px);
@@ -63,4 +90,138 @@ footer a {
 }
 footer a:hover {
     color: #fff;
+}
+
+/* CG Game Image Slider (kiểu bấm qua + thanh thumbnail) */
+.cg-slider {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    outline: none;
+}
+.cg-slider-main {
+    position: relative;
+    background: #0d0e12;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.cg-slider-main img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+    cursor: zoom-in;
+}
+.cg-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(180, 184, 192, 0.72);
+    color: #fff;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    z-index: 3;
+}
+.cg-arrow:hover {
+    background: rgba(220, 53, 69, 0.92);
+    transform: translateY(-50%) scale(1.06);
+}
+.cg-arrow-prev { left: 12px; }
+.cg-arrow-next { right: 12px; }
+.cg-counter {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    z-index: 3;
+}
+
+.cg-thumbs-bar {
+    display: flex;
+    align-items: stretch;
+    background: #f1f3f5;
+    border-top: 1px solid #dee2e6;
+    padding: 6px 4px;
+    gap: 6px;
+}
+.cg-thumb-nav {
+    flex: 0 0 34px;
+    border: 0;
+    background: #e9ecef;
+    color: #495057;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.cg-thumb-nav:hover {
+    background: #dc3545;
+    color: #fff;
+}
+.cg-thumb-track {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    flex: 1;
+    padding: 2px 0;
+}
+.cg-thumb-track::-webkit-scrollbar {
+    height: 6px;
+}
+.cg-thumb-track::-webkit-scrollbar-thumb {
+    background: #adb5bd;
+    border-radius: 3px;
+}
+.cg-thumb-item {
+    flex: 0 0 86px;
+    height: 56px;
+    padding: 0;
+    border: 2px solid #ced4da;
+    border-radius: 4px;
+    background: #111;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+.cg-thumb-item:hover {
+    opacity: 1;
+}
+.cg-thumb-item.active {
+    border: 3px solid #f59e0b;
+    opacity: 1;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4);
+}
+.cg-thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 576px) {
+    .cg-slider-main { height: 240px; }
+    .cg-thumb-item { flex: 0 0 76px; height: 50px; }
 }

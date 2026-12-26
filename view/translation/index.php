@@ -1,4 +1,4 @@
-﻿<?php define('PAGE_TITLE', 'Danh sách Bản Dịch'); ?>
+<?php define('PAGE_TITLE', 'Danh sách Bản Dịch'); ?>
 
 <div class="container">
     <h4 class="fw-bold mb-3">
@@ -8,15 +8,13 @@
     <!-- Bộ lọc -->
     <div class="card mb-4 border-0 shadow-sm">
         <div class="card-body py-2">
-            <form method="GET" action="<?= BASE_URL ?>" class="row g-2 align-items-end">
-                <input type="hidden" name="controller" value="translation">
-                <input type="hidden" name="action" value="index">
+            <form method="GET" action="<?= BASE_URL ?>ban-dich" class="row g-2 align-items-end">
                 <div class="col-md-3">
                     <label class="form-label small fw-semibold">Engine RPG Maker</label>
                     <select name="engine" class="form-select form-select-sm">
                         <option value="">Tất cả Engine</option>
                         <?php foreach ($engines as $eng): ?>
-                        <option value="<?= $eng['id'] ?>" <?= (isset($_GET['engine']) && $_GET['engine'] == $eng['id']) ? 'selected' : '' ?>>
+                        <option value="<?= (int)$eng['id'] ?>" <?= (isset($_GET['engine']) && $_GET['engine'] == $eng['id']) ? 'selected' : '' ?>>
                             <?= htmlspecialchars($eng['name']) ?>
                         </option>
                         <?php endforeach; ?>
@@ -53,7 +51,7 @@
                     <button type="submit" class="btn btn-sm btn-danger w-100">
                         <i class="fa fa-filter me-1"></i>Lọc
                     </button>
-                    <a href="<?= BASE_URL ?>?controller=translation&action=index" class="btn btn-sm btn-outline-secondary">
+                    <a href="<?= BASE_URL ?>ban-dich" class="btn btn-sm btn-outline-secondary">
                         Xóa lọc
                     </a>
                 </div>
@@ -95,9 +93,9 @@
                         <!-- Tiến độ -->
                         <div class="d-flex align-items-center gap-1 mt-2 mb-1">
                             <div class="progress flex-grow-1" style="height:4px;">
-                                <div class="progress-bar bg-success" style="width:<?= $t['completion_percent'] ?>%"></div>
+                                <div class="progress-bar bg-success" style="width:<?= (int)$t['completion_percent'] ?>%"></div>
                             </div>
-                            <small class="text-success" style="font-size:0.7rem;"><?= $t['completion_percent'] ?>%</small>
+                            <small class="text-success" style="font-size:0.7rem;"><?= (int)$t['completion_percent'] ?>%</small>
                         </div>
                         <div class="d-flex gap-1 flex-wrap">
                             <?php if ($t['age_rating'] === '18+'): ?>
@@ -111,11 +109,17 @@
                             <?php endif; ?>
                         </div>
                     </div>
-                    <div class="card-footer p-2 bg-transparent">
-                        <a href="<?= BASE_URL ?>?controller=translation&action=detail&slug=<?= htmlspecialchars($t['slug']) ?>"
-                           class="btn btn-sm btn-danger w-100">
+                    <div class="card-footer p-2 bg-transparent d-flex gap-1">
+                        <a href="<?= BASE_URL ?>ban-dich/<?= htmlspecialchars($t['slug']) ?>"
+                           class="btn btn-sm btn-danger flex-grow-1 stretched-link">
                             <i class="fa fa-info-circle me-1"></i>Chi tiết
                         </a>
+                        <?php if ($t['price'] > 0): ?>
+                        <a href="<?= BASE_URL ?>gio-hang/add/<?= (int)$t['id'] ?>"
+                           class="btn btn-sm btn-outline-danger position-relative z-2" title="Thêm vào giỏ hàng">
+                            <i class="fa fa-cart-plus"></i>
+                        </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -123,6 +127,3 @@
         <?php endif; ?>
     </div>
 </div>
-
-
-

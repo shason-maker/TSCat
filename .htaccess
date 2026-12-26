@@ -2,9 +2,55 @@ Options -Indexes
 RewriteEngine On
 RewriteBase /RPGTranslation/
 
-# Cho phép truy cập trực tiếp vào file/folder thực tế
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
+# Trang chủ gốc /RPGTranslation/
+RewriteRule ^$ index.php?controller=home&action=index [QSA,L]
 
-# Mọi request -> index.php
-RewriteRule ^(.*)$ index.php [QSA,L]
+# Bỏ qua rewrite nếu là file hoặc thư mục thực tế (css, js, images, patches...)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Trang chủ
+RewriteRule ^trang-chu/?$ index.php?controller=home&action=index [QSA,L]
+
+# Danh mục sản phẩm (nhánh Danh-muc-san-pham)
+RewriteRule ^danh-muc/?$ index.php?controller=catalog&action=index [QSA,L]
+
+# Game: danh sách & chi tiết
+RewriteRule ^game/?$ index.php?controller=game&action=index [QSA,L]
+RewriteRule ^game/([a-zA-Z0-9_-]+)/?$ index.php?controller=game&action=detail&slug=$1 [QSA,L]
+
+# Bản dịch: danh sách, tải xuống, đánh giá & chi tiết
+RewriteRule ^ban-dich/?$ index.php?controller=translation&action=index [QSA,L]
+RewriteRule ^ban-dich/tai-xuong/([0-9]+)/?$ index.php?controller=translation&action=download&id=$1 [QSA,L]
+RewriteRule ^ban-dich/danh-gia/?$ index.php?controller=translation&action=review [QSA,L]
+RewriteRule ^ban-dich/([a-zA-Z0-9_-]+)/?$ index.php?controller=translation&action=detail&slug=$1 [QSA,L]
+
+# Giỏ hàng & Thanh toán
+RewriteRule ^gio-hang/?$ index.php?controller=cart&action=index [QSA,L]
+RewriteRule ^gio-hang/([a-zA-Z0-9_-]+)/?$ index.php?controller=cart&action=$1 [QSA,L]
+RewriteRule ^gio-hang/([a-zA-Z0-9_-]+)/([0-9]+)/?$ index.php?controller=cart&action=$1&id=$2 [QSA,L]
+
+# Tài khoản & QLKH / QL Người dùng (nhánh feat/auth-controller)
+RewriteRule ^dang-nhap/?$ index.php?controller=auth&action=login [QSA,L]
+RewriteRule ^dang-ky/?$ index.php?controller=auth&action=register [QSA,L]
+RewriteRule ^dang-xuat/?$ index.php?controller=auth&action=logout [QSA,L]
+RewriteRule ^khach-hang/?$ index.php?controller=auth&action=customerList [QSA,L]
+RewriteRule ^khach-hang/them/?$ index.php?controller=auth&action=customerAdd [QSA,L]
+RewriteRule ^khach-hang/sua/([0-9]+)/?$ index.php?controller=auth&action=customerEdit&id=$1 [QSA,L]
+RewriteRule ^khach-hang/xoa/([0-9]+)/?$ index.php?controller=auth&action=customerDelete&id=$1 [QSA,L]
+RewriteRule ^nguoi-dung/?$ index.php?controller=auth&action=userList [QSA,L]
+RewriteRule ^nguoi-dung/them/?$ index.php?controller=auth&action=userAdd [QSA,L]
+RewriteRule ^nguoi-dung/sua/([0-9]+)/?$ index.php?controller=auth&action=userEdit&id=$1 [QSA,L]
+RewriteRule ^nguoi-dung/xoa/([0-9]+)/?$ index.php?controller=auth&action=userDelete&id=$1 [QSA,L]
+
+# Quản trị (Admin)
+RewriteRule ^admin/?$ index.php?controller=admin&action=index [QSA,L]
+RewriteRule ^admin/([a-zA-Z0-9_-]+)/?$ index.php?controller=admin&action=$1 [QSA,L]
+RewriteRule ^admin/([a-zA-Z0-9_-]+)/([0-9]+)/?$ index.php?controller=admin&action=$1&id=$2 [QSA,L]
+
+# Fallback cho URL dạng controller/action
+RewriteRule ^([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)/?$ index.php?controller=$1&action=$2 [QSA,L]
+
+# Các đường dẫn không hợp lệ -> trang lỗi 404
+RewriteRule ^(.*)$ index.php?controller=error&action=notFound [QSA,L]
